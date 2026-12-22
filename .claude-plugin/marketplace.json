@@ -1,0 +1,5 @@
+{
+  "name": "claude-controlled-swarm",
+  "owner": { "name": "adibabtahi" },
+  "plugins": [{ "name": "controlled-swarm", "source": "./cc-swarm" }]
+}
