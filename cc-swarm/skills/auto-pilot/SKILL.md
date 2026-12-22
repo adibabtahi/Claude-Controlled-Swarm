@@ -9,17 +9,14 @@ Carry a project forward on its own. Read everything available about it, work out
 
 ## Before you start
 
-- **No task:** if this skill was invoked with nothing to do, and neither the conversation nor the project files say what the task is, ask what it is and stop.
-- **No sub-agent tool:** say so in one line, then do the pieces yourself, one at a time, in dependency order. Wherever this skill says "agent", that means one pass by you. Skip the agent-count question. A review pass is then a self-review, so call it that.
-- **Question cap:** ask at most 5 questions in total before starting, counted across all Controlled Swarm skills in use, not 5 per skill. Assume defaults for the rest and state them.
-- **Missing tools:** with no task-list tool, keep a short progress list in your replies. If the code can't be compiled or tested here (Unity code outside the editor, for example), do cross-reference checks: every referenced class, method, field, signature, file and asset name exists and matches. Report these as static checks, not as a compile or test pass.
+Read `../../shared/rules.md` and follow it.
 
 ## 1. Read before doing anything
 
 Gather context from these places, in this order, and stop looking once the picture is clear:
 
 1. **This conversation:** the goal, decisions already made, what was built, what was rejected, and what the user said they want next.
-2. **Saved project notes:** if a memory or notes file for this project exists, read it.
+2. **Saved project notes:** HANDOFF.md, SPEC.md, or a memory or notes file, if present. Check them against the files and `git log`, because notes go stale.
 3. **Files in the working directory:** read the code and conventions yourself instead of asking about them, and check what exists and what is half-finished.
 4. **Anything the user pasted or attached.**
 

@@ -9,12 +9,11 @@ Run a small studio of agents, where each agent has a job title instead of just a
 
 ## Before you start
 
-- **No task:** if this skill was invoked with nothing to do, and neither the conversation nor the project files say what the task is, ask what it is and stop.
-- **No sub-agent tool:** say so in one line, then do the pieces yourself, one at a time, in dependency order. Wherever this skill says "agent", that means one pass by you. Skip the agent-count question. A review pass is then a self-review, so call it that.
-- **Question cap:** ask at most 5 questions in total before starting, counted across all Controlled Swarm skills in use, not 5 per skill. Assume defaults for the rest and state them.
-- **Missing tools:** with no task-list tool, keep a short progress list in your replies. If the code can't be compiled or tested here (Unity code outside the editor, for example), do cross-reference checks: every referenced class, method, field, signature, file and asset name exists and matches. Report these as static checks, not as a compile or test pass.
+Read `../../shared/rules.md` and follow it.
 
 ## 1. Plan the studio (no agents yet)
+
+First set the shared direction: `../../shared/direction.md` for games and anything visual, `../../shared/code-style.md` for code. State it in the plan, so the user can change it before agents start.
 
 1. Restate the project in one or two lines. If it is big or vague, ask questions in one batch (at most 5) until you could write a short spec, but only ask what you can't find by reading the files.
 2. Pick the roles the project really needs from the menu below. Skip the rest.
@@ -43,6 +42,7 @@ Add other roles only if the project clearly needs them, and name each by its job
 Each agent starts with no context, so its brief must stand alone. Vague briefs cause misread tasks and duplicated work. Include:
 
 - **Objective:** the project goal and its own role and piece.
+- **Direction and style:** the chosen feel, look and mood, and the code style rules that apply to this role.
 - **Boundaries:** the only files or areas it may change, and which roles own the rest. No two agents share a file.
 - **Project bible:** names and their exact spelling, style, tone, and conventions already used in the project, with an existing file to copy the pattern from. Follow what the project already does, and don't invent new names or designs when the user gave original ones. If the project is a game, use the game-dev skill first and write its game bible before any agent starts, so every role works to the same style and the same feel numbers.
 - **Scope:** how complete to be. Left alone, agents build the minimum, so say if you want edge cases and error states handled.

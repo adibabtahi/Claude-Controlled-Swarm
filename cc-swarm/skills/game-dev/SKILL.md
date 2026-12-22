@@ -1,6 +1,6 @@
 ---
 name: game-dev
-description: Use for games: game feel, juice, a game bible, or several agents building code, art, writing or design that must feel like one game. Writes a short bible first so work does not drift.
+description: Use for games and game feel, juice, a game bible, or several agents building code, art, writing or design that must feel like one game. Writes a short bible first so work does not drift.
 ---
 
 # Game Dev
@@ -9,12 +9,11 @@ Games fall apart when parallel agents each invent their own style: one writes a 
 
 ## Before you start
 
-- **No task:** if this skill was invoked with nothing to do, and neither the conversation nor the project files say what the task is, ask what it is and stop.
-- **No sub-agent tool:** say so in one line, then do the pieces yourself, one at a time, in dependency order. Wherever this skill says "agent", that means one pass by you. Skip the agent-count question. A review pass is then a self-review, so call it that.
-- **Question cap:** ask at most 5 questions in total before starting, counted across all Controlled Swarm skills in use, not 5 per skill. Assume defaults for the rest and state them.
-- **Missing tools:** with no task-list tool, keep a short progress list in your replies. If the code can't be compiled or tested here (Unity code outside the editor, for example), do cross-reference checks: every referenced class, method, field, signature, file and asset name exists and matches. Report these as static checks, not as a compile or test pass.
+Read `../../shared/rules.md` and follow it.
 
 ## 1. Write the game bible first (no agents yet)
+
+Read `../../shared/direction.md` and settle the direction, then `../../shared/code-style.md`. The bible records both.
 
 Build it from what the user already said, the project's files, and saved notes. Keep it to one page. Mark anything you had to guess as an assumption, and ask the user about the items that would change the result (one batch, at most 5 questions).
 
@@ -61,7 +60,11 @@ Feel comes from many small, consistent details. Tell the agents to treat these a
 
 Feel numbers (move speed, jump force, coyote time, attack frames, hit stop time, shake strength, i-frame time) live in **one config or data file**, not scattered through scripts. Use the engine's natural form: in **Unity, a ScriptableObject** asset (for example `FeelSettings`), not a text config file. Every agent reads from it and never hardcodes its own values. This is what keeps the scripter's controller, the designer's balance and the artist's animation timing in agreement, and it lets the user tune the whole game's feel in one place.
 
+For engine-specific checks, read `references/engines.md`.
+
 ## 4. Brief every agent
+
+Paste the chosen direction into each brief and point code roles to the code style file.
 
 Each agent's brief includes:
 

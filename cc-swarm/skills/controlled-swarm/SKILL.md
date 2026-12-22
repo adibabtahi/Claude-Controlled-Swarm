@@ -11,10 +11,7 @@ Why the caution: in Anthropic's own testing, multi-agent systems used many times
 
 ## Before you start
 
-- **No task:** if this skill was invoked with nothing to do, and neither the conversation nor the project files say what the task is, ask what it is and stop.
-- **No sub-agent tool:** say so in one line, then do the pieces yourself, one at a time, in dependency order. Wherever this skill says "agent", that means one pass by you. Skip the agent-count question. A review pass is then a self-review, so call it that.
-- **Question cap:** ask at most 5 questions in total before starting, counted across all Controlled Swarm skills in use, not 5 per skill. Assume defaults for the rest and state them.
-- **Missing tools:** with no task-list tool, keep a short progress list in your replies. If the code can't be compiled or tested here (Unity code outside the editor, for example), do cross-reference checks: every referenced class, method, field, signature, file and asset name exists and matches. Report these as static checks, not as a compile or test pass.
+Read `../../shared/rules.md` and follow it.
 
 ## 0. Is a swarm worth it?
 
@@ -32,7 +29,7 @@ Dependent steps stay with you. Agents can't talk to each other; they only report
 2. If the goal is big or vague, interview first: ask questions in one batch (at most 5) until you could write a short spec of what is in, what is out, and what "done" means. Only ask what you can't find by reading the files; read the repo for conventions instead of asking.
 3. Split the work into pieces that are truly independent: different files or areas, and no piece needs another piece's output.
 4. Ask the user how many agents to use. Offer 2, 3 or 5 as choices, recommend the number of independent pieces you found (never more than that), and say that cost grows with the agent count. If the user doesn't answer, use 3.
-5. Show the plan: one line per agent with its task, the files it may touch, and the pass/fail check that proves its piece works. Ask for a go-ahead before starting.
+5. Show the plan: one line per agent with its task, the files it may touch, and the pass/fail check that proves its piece works. Ask for a go-ahead before starting (skip on the fast path).
 6. Keep the plan and progress in the task list, not in extra files, so a stop or a resume never depends on memory.
 
 ## 2. Brief each agent
